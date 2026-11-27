@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saúde e Higiene: Diagnósticos por IA e o Racismo Algorítmico</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Cabeçalho e Navegação -->
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="brand">
+        <span class="brand-badge">SAÚDE & EQUIDADE</span>
+        <h1>MedIA Justa</h1>
+      </div>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#tema">O Problema</a>
+        <a href="#acesso">Acesso & Cadastro</a>
+        <a href="#glossario">Referências & Glossário</a>
+        <button id="btn-logout" class="btn btn-outline hidden" type="button">Sair da Conta</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Seção Hero / Apresentação do Tema -->
+  <section id="tema" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">Saúde, Higiene e Ética Digital</span>
+        <h2>Diagnósticos por IA e o Racismo Algorítmico na Medicina</h2>
+        <p>
+          Sistemas de Inteligência Artificial aplicados à triagem e ao diagnóstico médico frequentemente
+          subestimam a gravidade de doenças em pacientes negros. Isso ocorre porque grande parte dos
+          algoritmos foi treinada majoritariamente com bancos de dados e fotografias clínicas de
+          pessoas brancas — gerando falhas na detecção de lesões dermatológicas, leitura imprecisa de
+          oxímetros e atraso no encaminhamento hospitalar.
+        </p>
+        <div class="hero-actions">
+          <a href="#acesso" class="btn btn-primary">Acessar Plataforma</a>
+          <a href="#glossario" class="btn btn-secondary">Entender os Termos</a>
+        </div>
+      </div>
+
+      <div class="hero-cards">
+        <article class="info-card">
+          <h3>Viés na Base de Dados</h3>
+          <p>
+            Quando imagens de treinamento não contemplam a diversidade de tons de pele, sinais de
+            inflamação, cianose e melanomas deixam de ser identificados precocemente.
+          </p>
+        </article>
+        <article class="info-card">
+          <h3>Saúde e Higiene Preventiva</h3>
+          <p>
+            O cuidado diário com a higiene da pele, feridas e mucosas aliado à observação clínica
+            equitativa reduz infecções evitáveis e melhora a precisão da triagem inicial.
+          </p>
+        </article>
+        <article class="info-card">
+          <h3>Supervisão Médica Humana</h3>
+          <p>
+            A IA deve atuar apenas como ferramenta de apoio. A decisão clínica exige avaliação médica
+            qualificada e protocolos livres de discriminação algorítmica.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Área de Autenticação (Login e Registro Segmentado) -->
+  <main id="acesso" class="container section-block">
+    <div id="auth-wrapper" class="auth-card">
+      <div class="auth-header">
+        <h2>Acesso ao Sistema</h2>
+        <p>Entre com sua conta ou realize o cadastro conforme o seu perfil.</p>
+        <div class="tab-switch" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="login">Entrar (Login)</button>
+          <button type="button" class="tab-btn" data-tab="register">Criar Conta (Registro)</button>
+        </div>
+      </div>
+
+      <!-- FORMULÁRIO DE LOGIN -->
+      <form id="login-form" class="form-panel active">
+        <div class="form-group">
+          <label for="login-role">Selecione seu perfil de acesso</label>
+          <select id="login-role" required>
+            <option value="paciente">Paciente</option>
+            <option value="medico">Profissional de Saúde (Médico Formado)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" placeholder="seuemail@exemplo.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Senha</label>
+          <input type="password" id="login-password" placeholder="Digite sua senha" required />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Entrar na Plataforma</button>
+
+        <div class="demo-bar">
+          <span>Acesso rápido para demonstração:</span>
+          <div class="demo-buttons">
+            <button type="button" id="demo-paciente" class="btn btn-small">Simular Paciente</button>
+            <button type="button" id="demo-medico" class="btn btn-small">Simular Médico</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- FORMULÁRIO DE REGISTRO SEGMENTADO -->
+      <div id="register-panel" class="form-panel">
+        <div class="role-selector">
+          <p class="role-label">Qual é o seu perfil de cadastro?</p>
+          <div class="role-options">
+            <button type="button" class="role-btn active" data-register-role="paciente">
+              Sou Paciente
+            </button>
+            <button type="button" class="role-btn" data-register-role="medico">
+              Sou Médico Formado
+            </button>
+          </div>
+        </div>
+
+        <!-- Registro Exclusivo para Pacientes -->
+        <form id="register-paciente-form" class="sub-form active">
+          <h3>Cadastro de Paciente</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pac-nome">Nome completo</label>
+              <input type="text" id="pac-nome" placeholder="Ex: Maria Silva" required />
+            </div>
+            <div class="form-group">
+              <label for="pac-nascimento">Data de nascimento</label>
+              <input type="date" id="pac-nascimento" required />
+            </div>
+            <div class="form-group">
+              <label for="pac-raca">Autodeclaração de Cor/Raça (IBGE)</label>
+              <select id="pac-raca" required>
+                <option value="">Selecione...</option>
+                <option value="Preta">Preta</option>
+                <option value="Parda">Parda</option>
+                <option value="Branca">Branca</option>
+                <option value="Amarela">Amarela</option>
+                <option value="Indígena">Indígena</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pac-email">E-mail</label>
+              <input type="email" id="pac-email" placeholder="paciente@email.com" required />
+            </div>
+            <div class="form-group full-col">
+              <label for="pac-senha">Criar senha</label>
+              <input type="password" id="pac-senha" placeholder="Mínimo de 6 caracteres" minlength="6" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Concluir Cadastro de Paciente</button>
+        </form>
+
+        <!-- Registro Exclusivo para Profissionais Médicos -->
+        <form id="register-medico-form" class="sub-form">
+          <h3>Cadastro de Profissional Médico</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="med-nome">Nome completo (Dr./Dra.)</label>
+              <input type="text" id="med-nome" placeholder="Ex: Dr. Carlos Santos" required />
+            </div>
+            <div class="form-group">
+              <label for="med-crm">Registro Profissional (CRM / UF)</label>
+              <input type="text" id="med-crm" placeholder="Ex: CRM-BA 12345" required />
+            </div>
+            <div class="form-group">
+              <label for="med-especialidade">Especialidade Médica</label>
+              <select id="med-especialidade" required>
+                <option value="">Selecione...</option>
+                <option value="Clínica Médica">Clínica Médica</option>
+                <option value="Dermatologia">Dermatologia</option>
+                <option value="Infectologia">Infectologia</option>
+                <option value="Medicina de Família e Comunidade">Medicina de Família e Comunidade</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="med-instituicao">Unidade / Hospital de Atuação</label>
+              <input type="text" id="med-instituicao" placeholder="Nome da instituição" required />
+            </div>
+            <div class="form-group">
+              <label for="med-email">E-mail institucional</label>
+              <input type="email" id="med-email" placeholder="medico@hospital.org.br" required />
+            </div>
+            <div class="form-group">
+              <label for="med-senha">Criar senha</label>
+              <input type="password" id="med-senha" placeholder="Mínimo de 6 caracteres" minlength="6" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Concluir Cadastro Médico</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- INTERFACE DO PACIENTE (Exibida após login como Paciente) -->
+    <section id="dashboard-paciente" class="dashboard hidden" aria-label="Área do Paciente">
+      <div class="dash-banner patient-banner">
+        <div>
+          <span class="role-tag">ÁREA DO PACIENTE</span>
+          <h2 id="patient-welcome">Olá, Paciente</h2>
+          <p>Acompanhe orientações de higiene, saúde preventiva e solicite revisão médica humana.</p>
+        </div>
+        <button type="button" class="btn btn-outline switch-profile-btn">Trocar de Perfil</button>
+      </div>
+
+      <div class="dash-grid">
+        <article class="dash-card">
+          <h3>Checklist Diário de Saúde e Higiene</h3>
+          <p class="card-desc">Hábitos simples evitam infecções cutâneas e facilitam a avaliação clínica:</p>
+          <ul class="checklist">
+            <li><label><input type="checkbox" checked /> Higienizar as mãos com água e sabão antes de tocar feridas.</label></li>
+            <li><label><input type="checkbox" /> Manter a pele hidratada e observar manchas, nódulos ou descamações.</label></li>
+            <li><label><input type="checkbox" /> Registrar fotos das lesões em ambiente bem iluminado (luz natural).</label></li>
+            <li><label><input type="checkbox" /> Nunca aceitar apenas uma triagem automática sem avaliação médica.</label></li>
+          </ul>
+        </article>
+
+        <article class="dash-card">
+          <h3>Solicitar Segunda Opinião Médica Humana</h3>
+          <p class="card-desc">
+            Se um aplicativo de triagem classificou seu sintoma como "baixo risco", envie seu relato para um médico avaliar sem viés algorítmico.
+          </p>
+          <form id="symptom-form">
+            <div class="form-group">
+              <label for="symptom-desc">Descreva seus sintomas e tempo de duração</label>
+              <textarea id="symptom-desc" rows="3" placeholder="Ex: Mancha escura na pele há 3 semanas, coceira e sensibilidade..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Enviar para Revisão Médica</button>
+          </form>
+          <p id="symptom-feedback" class="feedback-msg hidden"></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- INTERFACE DO MÉDICO FORMADO (Exibida após login como Médico) -->
+    <section id="dashboard-medico" class="dashboard hidden" aria-label="Painel Clínico Médico">
+      <div class="dash-banner doctor-banner">
+        <div>
+          <span class="role-tag">PAINEL CLÍNICO • MÉDICO FORMADO</span>
+          <h2 id="doctor-welcome">Bem-vindo(a), Dr(a).</h2>
+          <p id="doctor-meta">Auditoria clínica de triagens por IA e priorização livre de viés racial.</p>
+        </div>
+        <button type="button" class="btn btn-outline switch-profile-btn">Trocar de Perfil</button>
+      </div>
+
+      <div class="dash-grid">
+        <article class="dash-card">
+          <h3>Fila de Revisão Humana (Alertas de Subestimação)</h3>
+          <p class="card-desc">Casos em que o algoritmo atribuiu baixo risco, mas exigem exame físico presencial:</p>
+          <div class="case-list">
+            <div class="case-item">
+              <div>
+                <strong>Paciente #1042 — Autodeclaração: Preta</strong>
+                <p>IA indicou "baixo risco dermatológico" (confiança: 54%). Relato de lesão assimétrica em palma da mão.</p>
+              </div>
+              <button type="button" class="btn btn-small btn-primary validate-case-btn">Assumir Caso</button>
+            </div>
+            <div class="case-item">
+              <div>
+                <strong>Paciente #1049 — Autodeclaração: Parda</strong>
+                <p>Oxímetro digital marcou 95%, porém paciente relata dispneia intensa. Necessária gasometria e ausculta.</p>
+              </div>
+              <button type="button" class="btn btn-small btn-primary validate-case-btn">Assumir Caso</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="dash-card">
+          <h3>Protocolo Clínico Antirracista</h3>
+          <ul class="protocol-list">
+            <li><strong>Semiologia Dermatológica Inclusiva:</strong> Avaliar eritemas e cianoses considerando variações de melanina (palmas, plantas, mucosas e leito ungueal).</li>
+            <li><strong>Correção de Escores Preditivos:</strong> Não utilizar algoritmos que reduzam prioridade de atendimento baseados em gastos históricos de saúde.</li>
+            <li><strong>Educação em Higiene e Prevenção:</strong> Orientar cuidados de barreira cutânea adaptados à realidade socioeconômica do paciente.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Seção de Referências Complementares e Glossário com Significados ao Lado -->
+  <section id="glossario" class="glossary-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Referências Complementares e Glossário Explicativo</h2>
+        <p>Cada termo técnico e referência utilizada no projeto acompanhado de seu significado claro ao lado.</p>
+      </div>
+
+      <div class="glossary-list">
+        <div class="glossary-row">
+          <div class="term-col">
+            <strong>Racismo Algorítmico</strong>
+            <span class="ref-tag">Conceito Central • UFMA</span>
+          </div>
+          <div class="meaning-col">
+            <strong>O que significa:</strong> Fenômeno em que sistemas automatizados e inteligências artificiais reproduzem ou amplificam discriminações raciais existentes na sociedade, prejudicando pessoas negras no acesso a diagnósticos, crédito, emprego ou justiça.
+          </div>
+        </div>
+
+        <div class="glossary-row">
+          <div class="term-col">
+            <strong>Viés de Dados (Dataset Bias)</strong>
+            <span class="ref-tag">Ciência de Dados em Saúde</span>
+          </div>
+          <div class="meaning-col">
+            <strong>O que significa:</strong> Distorção que ocorre quando um modelo de IA aprende apenas com um grupo específico (por exemplo, fotos de pele branca). Ao analisar peles negras, o sistema falha porque não recebeu exemplos suficientes durante o treinamento.
+          </div>
+        </div>
+
+        <div class="glossary-row">
+          <div class="term-col">
+            <strong>Subestimação Diagnóstica</strong>
+            <span class="ref-tag">Prática Clínica</span>
+          </div>
+          <div class="meaning-col">
+            <strong>O que significa:</strong> Erro médico ou algorítmico que classifica uma doença grave como leve ou inexistente, atrasando exames urgentes e agravando o quadro de saúde do paciente.
+          </div>
+        </div>
+
+        <div class="glossary-row">
+          <div class="term-col">
+            <strong>Viés na Oximetria de Pulso</strong>
+            <span class="ref-tag">Equipamentos Médicos</span>
+          </div>
+          <div class="meaning-col">
+            <strong>O que significa:</strong> Falha técnica documentada em sensores de oxigênio no sangue calibrados majoritariamente em pele clara, podendo superestimar a oxigenação real em pacientes negros e mascarar quadros de hipóxia (falta de oxigênio).
+          </div>
+        </div>
+
+        <div class="glossary-row">
+          <div class="term-col">
+            <strong>Saúde e Higiene Preventiva</strong>
+            <span class="ref-tag">Atenção Primária</span>
+          </div>
+          <div class="meaning-col">
+            <strong>O que significa:</strong> Conjunto de práticas diárias de limpeza corporal, assepsia de ferimentos e saneamento que previnem infecções bacterianas, fúngicas e parasitárias antes mesmo da necessidade de intervenções tecnológicas complexas.
+          </div>
+        </div>
+
+        <div class="glossary-row">
+          <div class="term-col">
+            <strong>Human-in-the-Loop (Supervisão Humana)</strong>
+            <span class="ref-tag">Ética em Inteligência Artificial</span>
+          </div>
+          <div class="meaning-col">
+            <strong>O que significa:</strong> Princípio de segurança segundo o qual nenhuma decisão médica tomada por IA é definitiva; um profissional de saúde qualificado deve sempre revisar, validar ou corrigir o resultado gerado pela máquina.
+          </div>
+        </div>
+
+        <div class="glossary-row">
+          <div class="term-col">
+            <strong>Artigo de Referência — Portal UFMA</strong>
+            <span class="ref-tag">Fonte Acadêmica Base</span>
+          </div>
+          <div class="meaning-col">
+            <strong>O que significa:</strong> Matéria publicada pela Universidade Federal do Maranhão (UFMA) explicando como o racismo algorítmico impacta direitos sociais e a necessidade de auditar tecnologias de IA para combater a discriminação racial.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé Institucional -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Ponto de Referência</h3>
+        <p>
+          Leia o artigo completo sobre o tema no portal da Universidade Federal do Maranhão:
+        </p>
+        <a
+          href="https://portalpadrao.ufma.br/site/noticias/racismo-algoritmico-e-os-impactos-sociais-professor-da-ufma-explica-os-desafios-no-combate-a-discriminacao-racial-na-era-da-inteligencia-artificial"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          Racismo algorítmico e os impactos sociais: professor da UFMA explica os desafios no combate à discriminação racial na era da Inteligência Artificial
+        </a>
+      </div>
+
+      <div>
+        <h3>Equipe de Desenvolvimento</h3>
+        <ul class="team-list">
+          <li>Alexsandro do Carmo Sampaio</li>
+          <li>Antônio Carlos Franca de Oliveira Neto</li>
+          <li>Arthur Santos Pompilio de Abreu</li>
+          <li>Gabriel Isac Almeida Conceição</li>
+          <li>Kaique Nunes dos Santos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>
+          <strong>Créditos de Desenvolvimento:</strong> Projeto estruturado e desenvolvido com o auxílio de Inteligência Artificial (Gemini) como ferramenta de apoio educacional em desenvolvimento web e saúde digital.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
